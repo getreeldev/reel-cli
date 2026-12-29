@@ -2,6 +2,31 @@
 
 All notable changes to Reel are documented here.
 
+## v1.13.0
+
+Security fixes, more reliable results, and every dependency brought up to date. Upgrading is recommended for every install.
+
+### Security
+
+- **Scans are isolated from what they scan.** A container can no longer influence how it is scanned, or lead reel to files outside itself.
+- **The agent verifies the kubelet.** If your kubelets use self-signed certificates, set `config.kubeletInsecureTLS=true` in the chart to keep using checkpoints.
+- **Downloaded scanners are checked.** Trivy and ClamAV are compared with a known checksum before they run.
+
+### Fixed
+
+- **A malware scan that did not finish is now an error**, never a clean result. Container scans through the MCP server also cover the files that came with the image, and need the container to be running.
+- **A failed layer capture is now an error.** It used to be saved as if it had worked.
+- **File filters work in agent mode.** Several, such as `--suid`, `--owner` and `--max-depth`, were ignored.
+- **`export files` tells you when there is nothing to export.** A wrong pod or path used to give an empty archive.
+- **Process captures include every process.** Some child processes were missing.
+- **Scheduled SBOMs accept `--scanners vuln,vex`.**
+
+### Changed
+
+- **SBOMs are now CycloneDX 1.7.** Inventories and CBOMs stay at 1.6.
+- **The Helm chart has a new address:** `oci://docker.io/getreel/agent-helm`. See the [chart changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
+- **Updated tools:** Trivy 0.77.0, ClamAV 1.5.5 and Go 1.27.5.
+
 ## v1.12.0
 
 Official Talos Linux support, node-OS awareness, and checkpoint moved to opt-in.

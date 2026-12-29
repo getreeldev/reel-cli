@@ -37,7 +37,7 @@ Official Talos Linux support, node-OS awareness, and checkpoint moved to opt-in.
 
 **Checkpoint/restore is now opt-in.** CRIU checkpointing installs a patched CRIU binary onto the host and relies on Kubernetes' still-beta `ContainerCheckpoint` feature, so it's now off by default — one less privileged host operation unless you use it. **To keep checkpoint, install the agent with `--set initCriu.enabled=true`** on nodes with a writable host filesystem; it is unavailable on immutable-OS nodes, where `reel status` says so plainly. Layer capture and live memory dumps don't use CRIU and are unaffected. This also means immutable-OS nodes need no special configuration — they run on the defaults.
 
-Chart-side changes (init-criu disabled by default; the separate Talos values profile retired) are in the [helm changelog](https://github.com/getreeldev/helm/blob/main/CHANGELOG.md).
+Chart-side changes (init-criu disabled by default; the separate Talos values profile retired) are in the [helm changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
 
 ## v1.11.2
 
@@ -45,7 +45,7 @@ Cryptographic Bill of Materials (CBOM) accuracy fixes.
 
 `reel export cbom` no longer mislabels modern cryptography. TLS 1.2 and 1.3 were being flagged as deprecated, ECDSA was flagged through a substring collision with DSA, and RSA keys weaker than 2048 bits weren't flagged at all — all now classified correctly. SSH public-key sizes are read from the key rather than assumed to be 2048 bits. CBOM output is now deterministic (re-scanning the same container yields identical algorithm ordering), and the scanner skips oversized files that only coincidentally match a crypto filename pattern.
 
-**In-cluster malware scanning, fixed properly.** `reel --agent export malware` was reporting zero detections even for known malware. Three things were wrong and are now fixed: (1) the ClamAV sidecar ships with a **baked-in signature database**, so it has signatures immediately on a fresh node even when ClamAV's rate-limited CDN can't be reached; (2) the agent now **hands each file to the ClamAV daemon by file descriptor** (it opens the file itself, since the daemon can't reach container paths under `/proc`), instead of asking the daemon to open a path it can't see; and (3) the silent CLI fallback is **removed** — if the scanner can't run, `reel export malware` now **returns an error instead of a clean result**, so a broken scanner can never quietly report "no malware found." Standalone `reel export malware --image` is unchanged. See the [helm changelog](https://github.com/getreeldev/helm/blob/main/CHANGELOG.md) for the chart-side change.
+**In-cluster malware scanning, fixed properly.** `reel --agent export malware` was reporting zero detections even for known malware. Three things were wrong and are now fixed: (1) the ClamAV sidecar ships with a **baked-in signature database**, so it has signatures immediately on a fresh node even when ClamAV's rate-limited CDN can't be reached; (2) the agent now **hands each file to the ClamAV daemon by file descriptor** (it opens the file itself, since the daemon can't reach container paths under `/proc`), instead of asking the daemon to open a path it can't see; and (3) the silent CLI fallback is **removed** — if the scanner can't run, `reel export malware` now **returns an error instead of a clean result**, so a broken scanner can never quietly report "no malware found." Standalone `reel export malware --image` is unchanged. See the [helm changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md) for the chart-side change.
 
 ## v1.11.0
 
@@ -57,7 +57,7 @@ reel now runs on arm64 Linux — Graviton, Ampere, and other 64-bit Arm hardware
 
 **Security refresh.** ClamAV engine 1.5.3 (July 2026 patch), containerd 2.2.5, Go 1.25.11. The agent's Trivy database download now retries transient failures instead of blocking pod startup.
 
-Chart-side changes (multi-arch ClamAV sidecar image swap) are in the [helm changelog](https://github.com/getreeldev/helm/blob/main/CHANGELOG.md).
+Chart-side changes (multi-arch ClamAV sidecar image swap) are in the [helm changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
 
 ## v1.10.0
 
@@ -81,7 +81,7 @@ Security hardening for the in-cluster agent, two fixes, and the removal of `reel
 - IPv6 connections in `volatile` dumps were byte-swapped (loopback `::1` showed as `::100`); they now render correctly.
 - SBOM scans no longer fail when Trivy emits a newer CycloneDX version than the bundled parser recognises — the document is passed through intact.
 
-Companion chart release: the Helm chart tightens the agent's secret permissions to read-only-by-name and ships an opt-in default-deny NetworkPolicy — see the [Helm changelog](https://github.com/getreeldev/helm/blob/main/CHANGELOG.md).
+Companion chart release: the Helm chart tightens the agent's secret permissions to read-only-by-name and ships an opt-in default-deny NetworkPolicy — see the [Helm changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
 
 ## v1.9.0
 
@@ -354,7 +354,7 @@ Bug-fix release for K8s agent deployments. No new features.
 
 ### Companion fixes elsewhere
 
-- **Helm chart v1.5.1** ships two chart-side fixes that align the templates with what the agent binary has expected since Feb 2026: the shared volume now lands at `/opt/trivy/bin` (init-trivy was previously writing the binary to a path that wasn't on the shared volume, so the agent re-downloaded Trivy on every cold start), and the ClamAV virus DB persists across pod restarts via a `/var/tmp/reel/clamav` hostPath (was re-downloading ~110 MB on every restart). See the [chart changelog](https://github.com/getreeldev/helm/blob/main/CHANGELOG.md).
+- **Helm chart v1.5.1** ships two chart-side fixes that align the templates with what the agent binary has expected since Feb 2026: the shared volume now lands at `/opt/trivy/bin` (init-trivy was previously writing the binary to a path that wasn't on the shared volume, so the agent re-downloaded Trivy on every cold start), and the ClamAV virus DB persists across pod restarts via a `/var/tmp/reel/clamav` hostPath (was re-downloading ~110 MB on every restart). See the [chart changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
 
 ## v1.5.0
 

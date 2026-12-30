@@ -25,6 +25,7 @@ Security fixes, more reliable results, and every dependency brought up to date. 
 
 - **SBOMs are now CycloneDX 1.7.** Inventories and CBOMs stay at 1.6.
 - **The Helm chart has a new address:** `oci://docker.io/getreel/agent-helm`. See the [chart changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md).
+- **An SBOM names `github.com/getreeldev/reel-cli` as the source of the tool**, which is where the releases are.
 - **Updated tools:** Trivy 0.77.0, ClamAV 1.5.5 and Go 1.27.5.
 
 ## v1.12.0

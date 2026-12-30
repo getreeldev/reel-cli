@@ -16,6 +16,7 @@ Security fixes, more reliable results, and every dependency brought up to date. 
 
 - **A malware scan that did not finish is now an error**, never a clean result. Container scans through the MCP server also cover the files that came with the image, and need the container to be running.
 - **A failed layer capture is now an error.** It used to be saved as if it had worked.
+- **Checkpoint, layer and frame exports are now compressed.** Files named `.tar.zst`, including those uploaded to S3, were plain tar archives. Nothing is missing from them: rename an older one to `.tar` to open it.
 - **File filters work in agent mode.** Several, such as `--suid`, `--owner` and `--max-depth`, were ignored.
 - **`export files` tells you when there is nothing to export.** A wrong pod or path used to give an empty archive.
 - **Process captures include every process.** Some child processes were missing.

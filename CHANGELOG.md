@@ -4,6 +4,16 @@ All notable changes to Reel are documented here.
 
 > Versions before 1.13.0 have been withdrawn and can no longer be downloaded. Their entries stay here for the record. Please use 1.13.0 or later.
 
+## v1.13.1
+
+Fixes for the agent when several captures run at once. Upgrading is recommended if you schedule captures or take many of them.
+
+### Fixed
+
+- **The agent no longer runs out of memory when many uploads or exports run at once.** It makes at most four archives at a time, and one with `--compress best` on its own; the others wait their turn.
+- **Captures of one container taken in the same second are all kept.** The later layers, frames and checkpoints get `-2`, `-3` and so on after the timestamp.
+- **On containerd, a capture started while a checkpoint of the same container is being made no longer fails** with "container not found".
+
 ## v1.13.0
 
 Security fixes, more reliable results, and every dependency brought up to date. Upgrading is recommended for every install.

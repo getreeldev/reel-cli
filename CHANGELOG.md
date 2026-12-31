@@ -2,6 +2,8 @@
 
 All notable changes to Reel are documented here.
 
+> Versions before 1.13.0 have been withdrawn and can no longer be downloaded. Their entries stay here for the record. Please use 1.13.0 or later.
+
 ## v1.13.0
 
 Security fixes, more reliable results, and every dependency brought up to date. Upgrading is recommended for every install.

@@ -4,6 +4,20 @@ All notable changes to Reel are documented here.
 
 > Versions before 1.13.0 have been withdrawn and can no longer be downloaded. Their entries stay here for the record. Please use 1.13.0 or later.
 
+## v1.13.3
+
+Fixes for the agent: very large folders, checkpoints on new Linux kernels, and clearer errors. Upgrading is recommended if your nodes run Linux 7.1 or later, or if you list or inventory large folders.
+
+### Fixed
+
+- **Folders with several hundred thousand files can be listed and inventoried.** They used to take the agent down. At the agent's default memory limit this works up to about half a million files: for more, take one folder at a time.
+- **Checkpoints work on Linux kernel 7.1 and later.** They failed there with every container.
+- **On a node without a supported container runtime, such as k3s, scans and captures say so.** They used to break off without an answer.
+
+### Changed
+
+- **Listing more than 10,000 files waits its turn behind scans.** Smaller listings never wait.
+
 ## v1.13.2
 
 A fix for the agent when several scans run at once. Upgrading is recommended if you schedule scans or run several together.

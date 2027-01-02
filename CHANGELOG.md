@@ -4,6 +4,18 @@ All notable changes to Reel are documented here.
 
 > Versions before 1.13.0 have been withdrawn and can no longer be downloaded. Their entries stay here for the record. Please use 1.13.0 or later.
 
+## v1.13.2
+
+A fix for the agent when several scans run at once. Upgrading is recommended if you schedule scans or run several together.
+
+### Fixed
+
+- **Several scans at once no longer bring the agent down.** Archives, scans and scheduled jobs now share one queue that fits the agent's memory limit, and extra ones wait their turn.
+
+### Changed
+
+- **Very large images can take a little longer to scan at the agent's default memory limit.** Raise `resources.limits.memory` in the chart to give scans more room.
+
 ## v1.13.1
 
 Fixes for the agent when several captures run at once. Upgrading is recommended if you schedule captures or take many of them.

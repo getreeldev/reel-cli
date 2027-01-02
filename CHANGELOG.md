@@ -10,13 +10,16 @@ Fixes for the agent: very large folders, checkpoints on new Linux kernels, and c
 
 ### Fixed
 
-- **Folders with several hundred thousand files can be listed and inventoried.** They used to take the agent down. At the agent's default memory limit this works up to about half a million files: for more, take one folder at a time.
+- **Folders with several hundred thousand files can be listed and inventoried.** They used to take the agent down. At the chart's new default memory limit this works up to about a million files: for more, take one folder at a time.
 - **Checkpoints work on Linux kernel 7.1 and later.** They failed there with every container.
+- **Capturing layers with a hundred thousand files and more takes less memory.**
+- **A scan or an upload may take 30 minutes instead of 10.** Malware scans of large containers used to break off.
 - **On a node without a supported container runtime, such as k3s, scans and captures say so.** They used to break off without an answer.
 
 ### Changed
 
 - **Listing more than 10,000 files waits its turn behind scans.** Smaller listings never wait.
+- **The chart has new default sizes, each one measured.** See the [chart's changelog](https://github.com/getreeldev/helm/blob/main/agent/CHANGELOG.md) before you upgrade.
 
 ## v1.13.2
 
